@@ -163,7 +163,7 @@ order: 5
 </style>
 
 <div style="margin-bottom: 1rem;">
-  <a href="/calendar.ics" class="btn btn-primary" target="_blank">
+  <a href="https://hacktheart-newsletter.th3mujd11.workers.dev/calendar.ics" class="btn btn-primary" target="_blank" rel="noopener">
     <i class="fas fa-calendar-plus"></i> Subscribe to Calendar
   </a>
 </div>
@@ -201,7 +201,36 @@ function initCalendar() {
     return;
   }
 
-  const events = {{ site.data.events | jsonify }} || [];
+  // Archived events baked in at build time; live events come from Google Calendar
+  // through the worker, so adding an event there needs no site rebuild.
+  const staticEvents = {{ site.data.events | jsonify }} || [];
+  const LIVE_EVENTS_URL = "https://hacktheart-newsletter.th3mujd11.workers.dev/api/events";
+
+  function eventKey(e) {
+    return `${String(e.title).trim().toLowerCase()}|${new Date(e.start).getTime()}`;
+  }
+
+  function loadEvents(info, success) {
+    fetch(LIVE_EVENTS_URL, { headers: { Accept: "application/json" } })
+      .then(function(r) {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      })
+      .then(function(live) {
+        const seen = new Set(live.map(eventKey));
+        success(live.concat(staticEvents.filter(function(e) { return !seen.has(eventKey(e)); })));
+      })
+      .catch(function(err) {
+        console.warn("Live events unavailable, showing archived events:", err);
+        success(staticEvents);
+      });
+  }
+
+  function escapeHTML(text) {
+    return String(text || "").replace(/[&<>"']/g, function(c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
 
   function escapeICS(text) {
     return String(text || "")
@@ -297,9 +326,9 @@ END:VCALENDAR`;
     titleEl.textContent = event.title;
     
     bodyEl.innerHTML = `
-      <p><strong>Date & Time:</strong> ${formatDateTime(event.start)} - ${formatDateTime(event.end)}</p>
-      <p><strong>Location:</strong> ${event.location || 'TBD'}</p>
-      <p><strong>Description:</strong> ${event.description || 'No description available.'}</p>
+      <p><strong>Date & Time:</strong> ${escapeHTML(formatDateTime(event.start))} - ${escapeHTML(event.end ? formatDateTime(event.end) : '')}</p>
+      <p><strong>Location:</strong> ${escapeHTML(event.location || 'TBD')}</p>
+      <p style="white-space: pre-line;"><strong>Description:</strong> ${escapeHTML(event.description || 'No description available.')}</p>
     `;
 
     actionsEl.innerHTML = `
@@ -358,7 +387,7 @@ END:VCALENDAR`;
       height: isMobile ? "auto" : undefined,
       contentHeight: isMobile ? "auto" : undefined,
 
-      events: events,
+      events: loadEvents,
 
       eventTimeFormat: {
         hour: '2-digit',

@@ -8,7 +8,8 @@
   "preview_urls": false,
   "vars": {
     "ALLOWED_ORIGIN": "https://hacktheart.ro",
-    "POSTA_LIST_NAME": "HackTheArt Newsletter"
+    "POSTA_LIST_NAME": "HackTheArt Newsletter",
+    "GOOGLE_CALENDAR_ID": "0f24bb31e4a7790c75c94353676648e17bb29508c586e223ee5a05e2dd45c652@group.calendar.google.com"
   },
   "secrets": {
     "required": ["POSTA_BASE_URL", "POSTA_API_KEY"]

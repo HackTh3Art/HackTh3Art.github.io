@@ -1,3 +1,5 @@
+import { handleEvents } from "./events";
+
 const MAX_BODY_BYTES = 2_048;
 const MAX_NAME_LENGTH = 100;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -149,6 +151,10 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const requestId = crypto.randomUUID();
     const url = new URL(request.url);
+
+    if (url.pathname === "/api/events" || url.pathname === "/calendar.ics") {
+      return handleEvents(request, env, url.pathname);
+    }
 
     if (url.pathname !== "/api/newsletter") {
       return jsonResponse({ success: false, message: "Not found." }, 404);
