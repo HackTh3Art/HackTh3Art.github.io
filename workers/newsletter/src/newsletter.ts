@@ -264,7 +264,9 @@ function confirmationEmail(link: string, name: string): { subject: string; html:
 
 // ---------- pages for the confirmation link ----------
 
-function page(title: string, bodyHtml: string, status = 200): Response {
+// formTarget: an extra origin the page's form may end up at. Browsers apply CSP form-action to
+// the redirect after a form POST too, so the confirm page must allow ALLOWED_ORIGIN.
+function page(title: string, bodyHtml: string, status = 200, formTarget = ""): Response {
   return new Response(
     `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>${escapeHtml(title)}</title>
@@ -278,7 +280,7 @@ button{padding:12px 20px;border:0;border-radius:6px;background:#00cc33;color:#07
       headers: {
         "Content-Type": "text/html; charset=utf-8",
         "Cache-Control": "no-store",
-        "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'",
+        "Content-Security-Policy": `default-src 'none'; style-src 'unsafe-inline'; form-action 'self'${formTarget ? ` ${formTarget}` : ""}; base-uri 'none'`,
         "Referrer-Policy": "no-referrer",
         "X-Content-Type-Options": "nosniff"
       }
@@ -366,7 +368,9 @@ async function handleConfirm(request: Request, env: Env, requestId: string): Pro
     return page(
       "Confirm your subscription",
       `<p>Subscribe <strong>${escapeHtml(verified.email)}</strong> to the HackTheArt newsletter?</p>
-<form method="post" action="?t=${escapeHtml(encodeURIComponent(token))}"><button type="submit">Confirm subscription</button></form>`
+<form method="post" action="?t=${escapeHtml(encodeURIComponent(token))}"><button type="submit">Confirm subscription</button></form>`,
+      200,
+      origin
     );
   }
 
