@@ -215,6 +215,7 @@ exclude:
   - "*.gemspec"
   - actions-runner
   - docs
+  - newsletter-templates
   - tools
   - workers
   - README.md

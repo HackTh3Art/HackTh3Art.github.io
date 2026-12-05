@@ -1,0 +1,34 @@
+HACKTHEART // {{ edition_label }}
+
+{{ headline }}
+
+{{ intro }}
+
+{{ primary_cta }}:
+{{ primary_url }}
+
+FEATURED SIGNAL
+{{ feature_title }}
+
+{{ feature_text }}
+
+Read the transmission: {{ feature_url }}
+
+NEXT CHECKPOINT
+{{ event_title }}
+Date: {{ event_date }}
+Location: {{ event_location }}
+
+{{ event_text }}
+
+FROM THE ARCHIVE
+{{ secondary_title }}
+
+{{ secondary_text }}
+
+Open the archive: {{ secondary_url }}
+
+View this email in your browser: {{ posta_web_view_url }}
+Unsubscribe: {{ posta_unsubscribe_url }}
+
+EOF // KEEP CREATING. KEEP BREAKING THINGS BEAUTIFULLY.
