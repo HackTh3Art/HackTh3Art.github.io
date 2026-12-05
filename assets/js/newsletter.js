@@ -10,7 +10,10 @@
   const query = new URLSearchParams(window.location.search);
 
   if (query.get("subscribed") === "1") {
-    status.textContent = "You are subscribed to the HackTheArt newsletter.";
+    status.textContent = "Confirmed. You are subscribed to the HackTheArt newsletter.";
+    status.dataset.state = "success";
+  } else if (query.get("subscribed") === "pending") {
+    status.textContent = "Almost there: check your inbox and click the link to confirm your subscription.";
     status.dataset.state = "success";
   }
 

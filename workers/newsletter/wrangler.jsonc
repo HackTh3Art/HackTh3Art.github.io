@@ -8,12 +8,21 @@
   "preview_urls": false,
   "vars": {
     "ALLOWED_ORIGIN": "https://hacktheart.ro",
-    "POSTA_LIST_NAME": "HackTheArt Newsletter",
+    // Sender for confirmation emails. Must be an address on a domain verified in the
+    // HackTheArt workspace in Posta.
+    "POSTA_FROM": "HackTheArt <newsletter@hacktheart.ro>",
     "GOOGLE_CALENDAR_ID": "0f24bb31e4a7790c75c94353676648e17bb29508c586e223ee5a05e2dd45c652@group.calendar.google.com"
   },
   "secrets": {
-    "required": ["POSTA_BASE_URL", "POSTA_API_KEY"]
+    // POSTA_API_KEY: HackTheArt workspace key, expires 2027-03-05; rotate before then.
+    // CONFIRM_SIGNING_KEY: random 32+ byte string that signs confirmation links.
+    "required": ["POSTA_API_KEY", "CONFIRM_SIGNING_KEY"]
   },
+  // Per-IP and per-address signup limits (Workers Rate Limiting; period must be 10 or 60 s).
+  "ratelimits": [
+    { "name": "SIGNUP_IP_LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } },
+    { "name": "SIGNUP_EMAIL_LIMITER", "namespace_id": "1002", "simple": { "limit": 1, "period": 60 } }
+  ],
   "observability": {
     "enabled": true,
     "logs": {
