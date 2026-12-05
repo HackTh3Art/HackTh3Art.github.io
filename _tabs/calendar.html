@@ -163,7 +163,7 @@ order: 5
 </style>
 
 <div style="margin-bottom: 1rem;">
-  <a href="https://hacktheart-newsletter.th3mujd11.workers.dev/calendar.ics" class="btn btn-primary" target="_blank" rel="noopener">
+  <a href="/calendar.ics" class="btn btn-primary" target="_blank">
     <i class="fas fa-calendar-plus"></i> Subscribe to Calendar
   </a>
 </div>
@@ -201,8 +201,9 @@ function initCalendar() {
     return;
   }
 
-  // Archived events baked in at build time; live events come from Google Calendar
-  // through the worker, so adding an event there needs no site rebuild.
+  /* Archived events baked in at build time; live events come from Google Calendar
+     through the worker, so adding an event there needs no site rebuild.
+     No line comments here: the site's HTML compressor joins lines. */
   const staticEvents = {{ site.data.events | jsonify }} || [];
   const LIVE_EVENTS_URL = "https://hacktheart-newsletter.th3mujd11.workers.dev/api/events";
 
@@ -253,22 +254,24 @@ function initCalendar() {
   }
 
   function makeICS(event) {
-    return `BEGIN:VCALENDAR
-VERSION:2.0
-PRODID:-//HackTheArt//Calendar//EN
-CALSCALE:GREGORIAN
-METHOD:PUBLISH
-BEGIN:VEVENT
-UID:${escapeICS(event.id)}@hacktheart.ro
-DTSTAMP:${formatUTC(new Date())}
-DTSTART:${event.start_utc}
-DTEND:${event.end_utc}
-SUMMARY:${escapeICS(event.title)}
-DESCRIPTION:${escapeICS(event.description)}
-LOCATION:${escapeICS(event.location)}
-URL:https://hacktheart.ro/calendar
-END:VEVENT
-END:VCALENDAR`;
+    return [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//HackTheArt//Calendar//EN",
+      "CALSCALE:GREGORIAN",
+      "METHOD:PUBLISH",
+      "BEGIN:VEVENT",
+      `UID:${escapeICS(event.id)}@hacktheart.ro`,
+      `DTSTAMP:${formatUTC(new Date())}`,
+      `DTSTART:${event.start_utc}`,
+      `DTEND:${event.end_utc}`,
+      `SUMMARY:${escapeICS(event.title)}`,
+      `DESCRIPTION:${escapeICS(event.description)}`,
+      `LOCATION:${escapeICS(event.location)}`,
+      "URL:https://hacktheart.ro/calendar",
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ].join("\r\n");
   }
 
   function formatUTC(date) {
