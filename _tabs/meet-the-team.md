@@ -80,6 +80,7 @@ order: 6
 }
 
 .ht-member-name { font-size: 0.95rem; color: #f0f0f0; font-weight: 700; margin: 0 0 0.1rem; }
+.ht-member-real { font-size: 0.75rem; color: #c0c0c0; margin: 0 0 0.2rem; }
 .ht-member-role { font-size: 0.75rem; color: #00cc33; margin: 0 0 0.6rem; }
 .ht-member-bio  { font-size: 0.78rem; color: #999; flex: 1; margin-bottom: 0.8rem; line-height: 1.4; }
 
@@ -114,10 +115,24 @@ order: 6
 <div class="ht-section-label">Core Team</div>
 <div class="ht-team-grid">
 
+  <!--
   <div class="ht-member-card">
-    <div class="ht-avatar">DD</div>
+    <div class="ht-avatar ht-avatar-photo"><img src="/images/team/dragos-radulescu.webp" alt="Prof. Dragoș Rădulescu"></div>
+    <p class="ht-member-name">Prof. Dragoș Rădulescu</p>
+    <p class="ht-member-role">Coordonator</p>
+    <p class="ht-member-bio"></p>
+    <div class="ht-tags">
+      <span class="ht-tag">Coordonator</span>
+    </div>
+    <div class="ht-links"></div>
+  </div>
+  -->
+
+  <div class="ht-member-card">
+    <div class="ht-avatar ht-avatar-photo"><img src="/images/team/iustin-bichir.webp" alt="Iustin Bichir"></div>
     <p class="ht-member-name">Ducky Duck</p>
-    <p class="ht-member-role">put your stuff here</p>
+    <p class="ht-member-real">Iustin Bichir</p>
+    <p class="ht-member-role">CTF</p>
     <p class="ht-member-bio">put stuff here too</p>
     <div class="ht-tags">
       <span class="ht-tag">Leadership</span>
@@ -129,9 +144,10 @@ order: 6
   </div>
 
   <div class="ht-member-card">
-    <div class="ht-avatar ht-avatar-photo"><img src="/images/th3mujd11.jpg" alt="th3mujd11"></div>
-    <p class="ht-member-name">th3mujd11 <!---<span class="ht-badge">Captain</span>---> </p>
-    <p class="ht-member-role">Forensics · Network · Web · Misc · OSINT · Head of Cybersecurity</p>
+    <div class="ht-avatar ht-avatar-photo"><img src="/images/th3mujd11.jpg" alt="Andrei Neculai"></div>
+    <p class="ht-member-name">th3mujd11</p>
+    <p class="ht-member-real">Andrei Neculai</p>
+    <p class="ht-member-role">CTF · Forensics · Network · Web · Misc · OSINT · Head of Cybersecurity</p>
     <p class="ht-member-bio">Insane enough to patch Whitespace files manually. DrDoofenshmirtz of challenge creation.</p>
     <div class="ht-tags">
       <span class="ht-tag">Python</span>
@@ -145,9 +161,10 @@ order: 6
   </div>
 
   <div class="ht-member-card">
-    <div class="ht-avatar">AL</div>
+    <div class="ht-avatar ht-avatar-photo"><img src="/images/team/alexandru-mititelu.webp" alt="Alexandru Mititelu"></div>
     <p class="ht-member-name">Alex</p>
-    <p class="ht-member-role">—</p>
+    <p class="ht-member-real">Alexandru Mititelu</p>
+    <p class="ht-member-role">CTF</p>
     <p class="ht-member-bio">Update this with Alex's role and bio.</p>
     <div class="ht-tags">
       <span class="ht-tag">???</span>
@@ -158,8 +175,101 @@ order: 6
   </div>
 
   <div class="ht-member-card">
-    <div class="ht-avatar ht-avatar-photo"><img src="/images/ioanam.jpg" alt="Ioana M."></div>
+    <div class="ht-avatar ht-avatar-photo"><img src="/images/team/maria-grigore.webp" alt="Maria Grigore"></div>
+    <p class="ht-member-name">maria404</p>
+    <p class="ht-member-real">Maria Grigore</p>
+    <p class="ht-member-role">Rețelistică</p>
+    <p class="ht-member-bio">Update this with maria404's role and bio.</p>
+    <div class="ht-tags">
+      <span class="ht-tag">???</span>
+    </div>
+    <div class="ht-links">
+      <a href="https://github.com/" title="GitHub"><i class="fab fa-github"></i></a>
+    </div>
+  </div>
+
+  <!--
+  <div class="ht-member-card">
+    <div class="ht-avatar ht-avatar-photo"><img src="/images/team/ioana-bodeanu.webp" alt="Ioana Bodeanu"></div>
+    <p class="ht-member-name">Ioana Bodeanu</p>
+    <p class="ht-member-role">Rețelistică</p>
+    <p class="ht-member-bio"></p>
+    <div class="ht-tags">
+      <span class="ht-tag">Rețelistică</span>
+    </div>
+    <div class="ht-links"></div>
+  </div>
+  -->
+
+  <!--
+  <div class="ht-member-card">
+    <div class="ht-avatar">ID</div>
+    <p class="ht-member-name">Ilie Dumitru</p>
+    <p class="ht-member-role">Algoritmică</p>
+    <p class="ht-member-bio"></p>
+    <div class="ht-tags">
+      <span class="ht-tag">Algoritmică</span>
+    </div>
+    <div class="ht-links"></div>
+  </div>
+  -->
+
+  <!--
+  <div class="ht-member-card">
+    <div class="ht-avatar ht-avatar-photo"><img src="/images/team/octavian-dunel.webp" alt="Octavian Dunel"></div>
+    <p class="ht-member-name">Octavian Dunel</p>
+    <p class="ht-member-role">Algoritmică</p>
+    <p class="ht-member-bio"></p>
+    <div class="ht-tags">
+      <span class="ht-tag">Algoritmică</span>
+    </div>
+    <div class="ht-links"></div>
+  </div>
+  -->
+
+  <!--
+  <div class="ht-member-card">
+    <div class="ht-avatar ht-avatar-photo"><img src="/images/team/rares-papacioc.webp" alt="Rareș Papacioc"></div>
+    <p class="ht-member-name">Rareș Papacioc</p>
+    <p class="ht-member-role">Algoritmică</p>
+    <p class="ht-member-bio"></p>
+    <div class="ht-tags">
+      <span class="ht-tag">Algoritmică</span>
+    </div>
+    <div class="ht-links"></div>
+  </div>
+  -->
+
+  <!--
+  <div class="ht-member-card">
+    <div class="ht-avatar ht-avatar-photo"><img src="/images/team/sebi-panaitescu.webp" alt="Sebi Panaitescu"></div>
+    <p class="ht-member-name">Sebi Panaitescu</p>
+    <p class="ht-member-role">Misc</p>
+    <p class="ht-member-bio"></p>
+    <div class="ht-tags">
+      <span class="ht-tag">Misc</span>
+    </div>
+    <div class="ht-links"></div>
+  </div>
+  -->
+
+  <!--
+  <div class="ht-member-card">
+    <div class="ht-avatar">DV</div>
+    <p class="ht-member-name">David Vasile</p>
+    <p class="ht-member-role">Misc</p>
+    <p class="ht-member-bio"></p>
+    <div class="ht-tags">
+      <span class="ht-tag">Misc</span>
+    </div>
+    <div class="ht-links"></div>
+  </div>
+  -->
+
+  <div class="ht-member-card">
+    <div class="ht-avatar ht-avatar-photo"><img src="/images/ioanam.jpg" alt="Ioana Măciucă"></div>
     <p class="ht-member-name">Ioana M.</p>
+    <p class="ht-member-real">Ioana Măciucă</p>
     <p class="ht-member-role">Head of PR</p>
     <p class="ht-member-bio">Creation fairy</p>
     <div class="ht-tags">
@@ -172,22 +282,4 @@ order: 6
     </div>
   </div>
 
-  <div class="ht-member-card">
-    <div class="ht-avatar">M4</div>
-    <p class="ht-member-name">maria404</p>
-    <p class="ht-member-role">—</p>
-    <p class="ht-member-bio">Update this with maria404's role and bio.</p>
-    <div class="ht-tags">
-      <span class="ht-tag">???</span>
-    </div>
-    <div class="ht-links">
-      <a href="https://github.com/" title="GitHub"><i class="fab fa-github"></i></a>
-    </div>
-  </div>
-
 </div>
-
-<!---<div class="ht-section-label">Other Members</div>
-<div class="ht-team-grid">-->
-
-  
