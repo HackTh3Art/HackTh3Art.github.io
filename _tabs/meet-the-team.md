@@ -197,7 +197,9 @@ order: 6
     <div class="ht-tags">
       <span class="ht-tag">Rețelistică</span>
     </div>
-    <div class="ht-links"></div>
+    <div class="ht-links">
+      <a href="https://github.com/alersi07" title="GitHub"><i class="fab fa-github"></i></a>
+    </div>
   </div>
  
 
