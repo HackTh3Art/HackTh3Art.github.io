@@ -188,7 +188,7 @@ order: 6
     </div>
   </div>
 
-  <!--
+  
   <div class="ht-member-card">
     <div class="ht-avatar ht-avatar-photo"><img src="/images/team/ioana-bodeanu.webp" alt="Ioana Bodeanu"></div>
     <p class="ht-member-name">Ioana Bodeanu</p>
@@ -199,7 +199,7 @@ order: 6
     </div>
     <div class="ht-links"></div>
   </div>
-  -->
+ 
 
   <!--
   <div class="ht-member-card">
